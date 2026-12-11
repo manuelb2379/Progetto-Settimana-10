@@ -1,111 +1,138 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+/* colori dei temi, cambiano con il meteo della città aperta */
+.app {
+  --sfondo: #e8f5fd;
+  --card: #ffffff;
+  --sidebar: #bfe3f8;
+  --testo: #12344d;
+  --testo-sidebar: #12344d;
+  --testo-tenue: #4f6b80;
+  --accento: #1c7fc4;
+  --attenzione: #d62828;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+.tema-nubi-sparse {
+  --sfondo: #dcedf7;
+  --card: #f7fbfe;
+  --sidebar: #a9d2ea;
 }
 
+.tema-nuvoloso {
+  --sfondo: #c9dce8;
+  --card: #eef4f8;
+  --sidebar: #8fb3cb;
+  --testo-tenue: #3f596c;
+}
+
+.tema-pioggia {
+  --sfondo: #a3bccd;
+  --card: #e6eef3;
+  --sidebar: #5f86a3;
+  --testo-sidebar: #ffffff;
+  --testo-tenue: #354c5d;
+  --accento: #155f94;
+}
+
+.tema-pioggia-forte {
+  --sfondo: #6f8ca2;
+  --card: #d9e4ec;
+  --sidebar: #3f5f78;
+  --testo: #0b1d2a;
+  --testo-sidebar: #ffffff;
+  --testo-tenue: #2c4252;
+  --accento: #0f4c78;
+}
+
+.tema-neve {
+  --sfondo: #f5f9fc;
+  --card: #ffffff;
+  --sidebar: #e4eef5;
+  --accento: #5b8db3;
+}
+
+/* base */
 body {
-  margin: 0;
+  font-family: 'Poppins', sans-serif;
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+.app {
+  background-color: var(--sfondo);
+  color: var(--testo);
+  transition: background-color 0.4s;
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+/* classi nostre che seguono il tema */
+.sfondo-card {
+  background-color: var(--card);
+  color: var(--testo);
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
+.sfondo-sidebar {
+  background-color: var(--sidebar);
+  color: var(--testo-sidebar);
+  transition: background-color 0.4s;
+}
+
+/* important come le utility di bootstrap, altrimenti l'hover dei bottoni le sovrascrive */
+.testo-tenue {
+  color: var(--testo-tenue) !important;
+}
+
+.testo-accento {
+  color: var(--accento) !important;
+}
+
+.testo-attenzione {
+  color: var(--attenzione) !important;
+}
+
+/* ricerca */
+.ricerca {
+  width: 100%;
+}
+
+.ricerca .input-group:focus-within {
+  outline: 2px solid var(--accento);
+  outline-offset: 2px;
+}
+
+/* preferiti */
+.preferito-link,
+.preferito-link:hover {
+  color: var(--testo);
+}
+
+.preferito-link.active {
+  color: var(--accento);
+  font-weight: 700;
+}
+
+.preferito-rimuovi:hover {
+  color: var(--attenzione) !important;
+}
+
+/* frecce delle card */
+.tendenza-su {
+  color: #c25e00;
+}
+
+.tendenza-giu {
+  color: var(--accento);
+}
+
+/* tabella trasparente, si vede il colore della card sotto */
+.tabella-previsioni {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--testo);
+  --bs-table-hover-bg: rgba(0, 0, 0, 0.05);
+  --bs-table-hover-color: var(--testo);
+  --bs-table-border-color: rgba(0, 0, 0, 0.1);
+}
+
+/* da 768px */
+@media (min-width: 768px) {
+  .ricerca {
+    width: 320px;
   }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
-}
-
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
 }

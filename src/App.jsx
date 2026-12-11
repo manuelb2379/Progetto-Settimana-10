@@ -1,121 +1,104 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useState, useEffect } from 'react'
+import { Routes, Route } from 'react-router'
+import Intestazione from './components/Intestazione'
+import Footer from './components/Footer'
+import ModaleResidenza from './components/ModaleResidenza'
+import ModaleLimite from './components/ModaleLimite'
+import Home from './pages/Home'
+import PaginaMeteo from './pages/PaginaMeteo'
+import NonTrovata from './pages/NonTrovata'
+
+const LIMITE_PREFERITI = 5
+
+/* legge un valore da localStorage, se manca usa quello di partenza */
+const leggiSalvato = (chiave, partenza) => {
+  const salvato = localStorage.getItem(chiave)
+  return salvato ? JSON.parse(salvato) : partenza
+}
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [preferiti, setPreferiti] = useState(() => leggiSalvato('metecode-preferiti', []))
+  const [residenza, setResidenza] = useState(() => leggiSalvato('metecode-residenza', null))
+  const [inAttesa, setInAttesa] = useState(null) // città da aggiungere quando i preferiti sono pieni
+  const [tema, setTema] = useState('sereno')
+
+  useEffect(() => {
+    localStorage.setItem('metecode-preferiti', JSON.stringify(preferiti))
+  }, [preferiti])
+
+  useEffect(() => {
+    localStorage.setItem('metecode-residenza', JSON.stringify(residenza))
+  }, [residenza])
+
+  const isPreferito = (id) => preferiti.some((p) => p.id === id)
+
+  const aggiungiPreferito = (luogo) => {
+    if (isPreferito(luogo.id)) return
+    if (preferiti.length >= LIMITE_PREFERITI) {
+      setInAttesa(luogo)
+      return
+    }
+    setPreferiti([...preferiti, luogo])
+  }
+
+  /* togliere la residenza la svuota e fa riaprire la modale */
+  const rimuoviPreferito = (id) => {
+    setPreferiti(preferiti.filter((p) => p.id !== id))
+    if (residenza && residenza.id === id) setResidenza(null)
+  }
+
+  /* il cuoricino aggiunge o toglie */
+  const cambiaPreferito = (luogo) => {
+    if (isPreferito(luogo.id)) rimuoviPreferito(luogo.id)
+    else aggiungiPreferito(luogo)
+  }
+
+  /* toglie il preferito scelto e mette al suo posto la città in attesa */
+  const sostituisciPreferito = (idDaTogliere) => {
+    setPreferiti([...preferiti.filter((p) => p.id !== idDaTogliere), inAttesa])
+    setInAttesa(null)
+  }
+
+  const confermaResidenza = (luogo) => {
+    setResidenza(luogo)
+    if (!isPreferito(luogo.id)) setPreferiti([luogo, ...preferiti])
+  }
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <div className={`app tema-${tema} d-flex flex-column min-vh-100`}>
+      <Intestazione preferiti={preferiti} residenza={residenza} onRimuovi={rimuoviPreferito} />
 
-      <div className="ticks"></div>
+      {/* pagine */}
+      <main className="flex-grow-1 px-3 px-md-4 pb-4">
+        <Routes>
+          <Route path="/" element={<Home residenza={residenza} />} />
+          <Route
+            path="/meteo/:citta"
+            element={
+              <PaginaMeteo
+                isPreferito={isPreferito}
+                onCambiaPreferito={cambiaPreferito}
+                onCambiaTema={setTema}
+              />
+            }
+          />
+          <Route path="*" element={<NonTrovata />} />
+        </Routes>
+      </main>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+      <Footer />
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+      {/* modali */}
+      <ModaleResidenza show={residenza === null} onConferma={confermaResidenza} />
+      <ModaleLimite
+        citta={inAttesa}
+        preferiti={preferiti}
+        residenza={residenza}
+        limite={LIMITE_PREFERITI}
+        onScegli={sostituisciPreferito}
+        onAnnulla={() => setInAttesa(null)}
+      />
+    </div>
   )
 }
 
