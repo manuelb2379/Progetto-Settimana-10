@@ -35,7 +35,7 @@ function Sidebar({ luogo, attuale, preferito, onCambiaPreferito }) {
             <h1 className="fs-2 mb-0">{luogo.nome}</h1>
             <button
               type="button"
-              className="d-flex p-1 border-0 bg-transparent fs-5 testo-attenzione"
+              className="d-flex p-2 border-0 rounded-circle bg-danger-subtle fs-5 testo-attenzione"
               onClick={onCambiaPreferito}
               aria-pressed={preferito}
               aria-label={

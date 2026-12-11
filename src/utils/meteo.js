@@ -24,7 +24,7 @@ export const categoriaMeteo = (codice) => {
 /* categorie che mostrano il simbolo rosso */
 export const serveAttenzione = (categoria) => categoria === 'pioggia-forte' || categoria === 'neve'
 
-export const messaggioNonTrovata = (nome) => `Comune o città non trovata per "${nome}", riprova.`
+export const messaggioNonTrovata = (nome) =>  `Nessun risultato trovato per "${nome}", ci dispiace, controlla la città inserita e riprova.`
 
 /* da codice a nome del paese, IT diventa Italia */
 export const nomePaese = (codice) => {

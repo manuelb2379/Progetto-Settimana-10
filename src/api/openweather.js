@@ -9,7 +9,7 @@ export const cercaLuogo = async (nome) => {
     throw new Error(`ricerca non riuscita, stato ${risposta.status}`);
 
   const dati = await risposta.json();
-  if (dati.lenght === 0) return null;
+  if (dati.length === 0) return null;
 
   const luogo = dati[0];
   const nomeItaliano =

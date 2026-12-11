@@ -26,7 +26,7 @@ function Preferiti({ preferiti, residenza, onRimuovi }) {
               </NavLink>
               <button
                 type="button"
-                className="d-flex p-2 border-0 bg-transparent rounded-circle small testo-tenue preferito-rimuovi"
+                className="d-flex p-2 border-0 bg-transparent rounded-circle small preferito-rimuovi"
                 onClick={() => onRimuovi(p.id)}
                 aria-label={`Rimuovi ${p.nome} dai preferiti`}
               >

@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useParams, Link } from "react-router";
+import { useParams } from "react-router";
 import { Row, Col, Spinner, Alert } from "react-bootstrap";
 import {
   WiStrongWind,
@@ -12,6 +12,7 @@ import { categoriaMeteo, messaggioNonTrovata, oraLocale } from "../utils/meteo";
 import CardMeteo from "../components/CardMeteo";
 import TabellaPrevisioni from "../components/TabellaPrevisioni";
 import Sidebar from "../components/Sidebar";
+import NonTrovata from "./NonTrovata";
 
 function PaginaMeteo({ isPreferito, onCambiaPreferito, onCambiaTema }) {
   const { citta } = useParams();
@@ -57,14 +58,7 @@ function PaginaMeteo({ isPreferito, onCambiaPreferito, onCambiaTema }) {
     );
   }
 
-  if (risultato.stato === "non-trovata") {
-    return (
-      <div className="d-flex flex-column align-items-center gap-3 py-5 px-3 text-center">
-        <Alert variant="warning">{messaggioNonTrovata(citta)}</Alert>
-        <Link to="/">Torna alla home</Link>
-      </div>
-    );
-  }
+  if (risultato.stato === "non-trovata") return <NonTrovata />;
 
   if (risultato.stato === "errore") {
     return (

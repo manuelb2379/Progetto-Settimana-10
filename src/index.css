@@ -1,9 +1,8 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
 
 /* colori dei temi, cambiano con il meteo della città aperta */
 .app {
-  --sfondo: #e8f5fd;
-  --card: #ffffff;
+  --card: #e8f5fd;
   --sidebar: #bfe3f8;
   --testo: #12344d;
   --testo-sidebar: #12344d;
@@ -13,21 +12,18 @@
 }
 
 .tema-nubi-sparse {
-  --sfondo: #dcedf7;
-  --card: #f7fbfe;
+  --card: #dcedf7;
   --sidebar: #a9d2ea;
 }
 
 .tema-nuvoloso {
-  --sfondo: #c9dce8;
-  --card: #eef4f8;
+  --card: #c9dce8;
   --sidebar: #8fb3cb;
   --testo-tenue: #3f596c;
 }
 
 .tema-pioggia {
-  --sfondo: #a3bccd;
-  --card: #e6eef3;
+  --card: #a3bccd;
   --sidebar: #5f86a3;
   --testo-sidebar: #ffffff;
   --testo-tenue: #354c5d;
@@ -35,8 +31,7 @@
 }
 
 .tema-pioggia-forte {
-  --sfondo: #6f8ca2;
-  --card: #d9e4ec;
+  --card: #8fa8ba;
   --sidebar: #3f5f78;
   --testo: #0b1d2a;
   --testo-sidebar: #ffffff;
@@ -45,27 +40,42 @@
 }
 
 .tema-neve {
-  --sfondo: #f5f9fc;
-  --card: #ffffff;
+  --card: #eef4f8;
   --sidebar: #e4eef5;
   --accento: #5b8db3;
 }
-
 /* base */
 body {
-  font-family: 'Poppins', sans-serif;
+  font-family: "Poppins", sans-serif;
 }
 
 .app {
-  background-color: var(--sfondo);
+  background-color: #ffffff;
   color: var(--testo);
-  transition: background-color 0.4s;
+}
+
+/* solo la pagina diventa scura, card e sidebar tengono i colori del meteo */
+.app.scuro {
+  background-color: #061322;
+  color: #ffffff;
 }
 
 /* classi nostre che seguono il tema */
 .sfondo-card {
   background-color: var(--card);
   color: var(--testo);
+  border: 1px solid rgba(0, 0, 0, 0.06); /* con la neve la card si stacca dal bianco */
+  transition: background-color 0.4s;
+}
+
+.sfondo-scuro {
+  background-color: #0b1d33;
+  color: #ffffff;
+}
+
+/* il testo tenue scuro non si leggerebbe sul blu */
+.sfondo-scuro .testo-tenue {
+  color: rgba(255, 255, 255, 0.7) !important;
 }
 
 .sfondo-sidebar {
@@ -106,6 +116,10 @@ body {
 .preferito-link.active {
   color: var(--accento);
   font-weight: 700;
+}
+
+.preferito-rimuovi {
+  color: var(--testo) !important;
 }
 
 .preferito-rimuovi:hover {

@@ -10,7 +10,7 @@
 
 Sito meteo realizzato in React. I dati arrivano dalle API di OpenWeatherMap: si cerca un comune o una città
 e si vedono il meteo attuale, l'andamento delle prossime ore e le previsioni dei prossimi 5 giorni.
-La città di residenza e i preferiti restano salvati nel browser.
+La città di residenza, i preferiti e il tema chiaro o scuro restano salvati nel browser.
 
 ## Funzionalità
 
@@ -38,31 +38,35 @@ Legenda: ✅ fatto · ❌ non fatto
 **Residenza**
 - ✅ Alla prima apertura una modale chiede il comune di residenza e lo controlla con l'API
 - ✅ La modale non si chiude senza conferma, e la residenza entra subito nei preferiti
+- ✅ Dopo la conferma si apre subito la pagina meteo della residenza
 - ✅ La home (`/`) porta direttamente al meteo della residenza
 - ✅ Se la residenza viene tolta dai preferiti, la modale si riapre
 
 **Preferiti**
-- ✅ Cuore nella sidebar per aggiungere la città, X in alto per toglierla
+- ✅ Cuore su un cerchio rosa pastello nella sidebar per aggiungere la città, X nel badge per toglierla
 - ✅ Salvati in `localStorage`, restano dopo il refresh
 - ✅ Massimo 5: al sesto una modale chiede quale sostituire (la residenza non si può scegliere)
 
 **Ricerca**
 - ✅ Nessuna richiesta a ogni lettera: la ricerca parte solo con Invio o con il click sulla lente
-- ✅ Città sbagliata dalla barra: compare un alert e si resta sulla pagina
-- ✅ Città sbagliata scritta a mano nell'URL: messaggio dentro la pagina meteo
-- ✅ Messaggio con il testo cercato: `Comune o città non trovata per "...", riprova.`
+- ✅ Città inesistente dalla barra: finestra di avviso del browser e si resta sulla pagina
+- ✅ Messaggio con il testo cercato: `Nessun risultato trovato per "...", ci dispiace, controlla la città inserita e riprova.`
+- ✅ Città inesistente scritta a mano nell'URL: pagina 404, con l'indirizzo che resta quello scritto
 
 **Card e tabella**
 - ✅ 4 card (vento, probabilità di pioggia, temperatura, umidità) con il valore di adesso e la previsione accanto
 - ✅ Previsione con il suo orario ("alle 18:00") e una freccia su, giù o "=" per l'andamento
-- ✅ Tabella delle previsioni ogni 3 ore: prime 24 ore, con un bottone che la espande a tutti i 5 giorni
-- ✅ Una riga con il nome del giorno separa un giorno dall'altro
+- ✅ Tabella delle previsioni ogni 3 ore, un giorno alla volta: si parte da oggi e si scorre con i bottoni "Giorno precedente" e "Giorno successivo"
+- ✅ Bottoni disattivati sul primo e sull'ultimo giorno disponibile
 - ✅ Sidebar con città, temperatura, alba e tramonto nel fuso orario del luogo
 
-**Temi**
-- ✅ Colori che cambiano col meteo: azzurro chiaro col sereno, sempre più scuro col brutto tempo, quasi bianco con la neve
+**Grafica e temi**
+- ✅ Pagina bianca, con card, tabella, badge e sidebar che cambiano colore col meteo: azzurro chiaro col sereno, sempre più scuro col brutto tempo, quasi bianco con la neve
 - ✅ 6 categorie: Sereno, Nubi sparse, Nuvoloso, Pioggia, Pioggia forte, Neve
 - ✅ Simbolo rosso di attenzione con pioggia forte e neve
+- ✅ Intestazione e footer blu scuro, intestazione fissa in alto durante lo scorrimento
+- ✅ Tema chiaro e scuro con un bottone nell'intestazione (luna e sole), la scelta resta salvata
+- ✅ Pagina 404 con le icone di una nuvola e di un sole ai lati del numero
 
 ## Struttura del progetto
 
@@ -70,22 +74,22 @@ Legenda: ✅ fatto · ❌ non fatto
     ├── api/
     │   └── openweather.js        → cercaLuogo e caricaMeteo, le chiamate a OpenWeatherMap
     ├── components/
-    │   ├── CardMeteo.jsx         → card di un valore con la previsione e la freccia
     │   ├── BarraRicerca.jsx      → campo di ricerca con la lente
+    │   ├── CardMeteo.jsx         → card di un valore con la previsione e la freccia
     │   ├── Footer.jsx            → anno automatico, © e nome
     │   ├── IconaMeteo.jsx        → icona giusta per ogni categoria
-    │   ├── Intestazione.jsx      → data, ricerca e preferiti
+    │   ├── Intestazione.jsx      → data, ricerca, preferiti e bottone del tema
     │   ├── ModaleLimite.jsx      → scelta del preferito da sostituire
     │   ├── ModaleResidenza.jsx   → richiesta del comune alla prima apertura
     │   ├── Preferiti.jsx         → elenco dei preferiti con la X
     │   ├── Sidebar.jsx           → città, temperatura, alba, tramonto e cuore
-    │   └── TabellaPrevisioni.jsx → previsioni ogni 3 ore espandibili
+    │   └── TabellaPrevisioni.jsx → previsioni ogni 3 ore, un giorno alla volta
     ├── pages/
     │   ├── Home.jsx              → redirect alla residenza
     │   ├── NonTrovata.jsx        → pagina 404
     │   └── PaginaMeteo.jsx       → legge la città dall'URL, fa la fetch e mostra tutto
     ├── utils/
-    │   └── meteo.js              → categorie, etichette e orari nel fuso del luogo
+    │   └── meteo.js              → categorie, etichette, messaggi e orari nel fuso del luogo
     ├── App.jsx                   → stato condiviso (preferiti, residenza, tema), rotte e modali
     ├── index.css                 → colori dei temi e poche regole personalizzate
     └── main.jsx                  → avvio, BrowserRouter e import di Bootstrap e CSS
@@ -98,9 +102,10 @@ Legenda: ✅ fatto · ❌ non fatto
     README.md
     vite.config.js
 
-- **App.jsx**: tiene lo stato che serve a più pagine (preferiti, residenza, tema) e lo salva in `localStorage`.
-  Mette la classe `tema-<categoria>` sul contenitore principale, così i colori cambiano col meteo.
-- **PaginaMeteo.jsx**: prende la città da `useParams`, chiede i dati all'API e li passa a card, tabella e sidebar.
+- **App.jsx**: tiene lo stato che serve a più pagine (preferiti, residenza, tema del meteo, tema chiaro o scuro)
+  e lo salva in `localStorage`. Mette sul contenitore principale la classe `tema-<categoria>` e, se serve, la classe `scuro`.
+- **PaginaMeteo.jsx**: prende la città da `useParams` e chiede i dati all'API. Se la città non esiste mostra la 404,
+  altrimenti passa i dati a card, tabella e sidebar.
 - **openweather.js**: unico file che legge la key dal `.env` e parla con OpenWeatherMap.
 - **meteo.js**: trasforma il codice meteo dell'API in una delle 6 categorie e converte gli orari nel fuso del luogo.
 
@@ -109,7 +114,7 @@ Legenda: ✅ fatto · ❌ non fatto
 | Indirizzo | Pagina |
 |---|---|
 | `/` | redirect al meteo della città di residenza |
-| `/meteo/:citta` | meteo della città indicata |
+| `/meteo/:citta` | meteo della città indicata, pagina 404 se la città non esiste |
 | `*` | pagina 404, compreso `/meteo` senza città |
 
 ## Librerie esterne
@@ -117,7 +122,7 @@ Legenda: ✅ fatto · ❌ non fatto
 - [React Router](https://reactrouter.com/) per le rotte e il parametro della città nell'URL
 - [React Bootstrap](https://react-bootstrap.github.io/) per griglia, card, tabella, modali, form e alert
 - [Bootstrap 5.3](https://getbootstrap.com/) per le classi utility
-- [React Icons](https://react-icons.github.io/react-icons/) con il set `wi` per il meteo e `fa` per lente, cuore, X, casetta e frecce
+- [React Icons](https://react-icons.github.io/react-icons/) con il set `wi` per il meteo e `fa` per lente, cuore, X, casetta, frecce, luna e sole
 
 ## API utilizzate
 

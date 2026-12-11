@@ -1,6 +1,6 @@
 import { useState, Fragment } from "react";
 import { Table, Button } from "react-bootstrap";
-import { FaChevronDown, FaChevronUp } from "react-icons/fa";
+import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import IconaMeteo from "./IconaMeteo";
 import { categoriaMeteo, etichetteMeteo, oraLocale } from "../utils/meteo";
 
@@ -16,16 +16,29 @@ const giornoEsteso = (secondi, fuso) =>
   });
 
 function TabellaPrevisioni({ previsioni }) {
-  const [aperta, setAperta] = useState(false);
+  const [indice, setIndice] = useState(0);
 
   const fuso = previsioni.city.timezone;
-  const righe = aperta
-    ? previsioni.list
-    : previsioni.list.slice(0, RIGHE_24_ORE);
+
+  /* raggruppa le previsioni per giorno, ogni giorno ha il nome e le sue righe */
+  const giorni = [];
+  previsioni.list.forEach((p) => {
+    const giorno = giornoEsteso(p.dt, fuso);
+    const ultimo = giorni[giorni.length - 1];
+    if (ultimo && ultimo.giorno === giorno) ultimo.righe.push(p);
+    else giorni.push({ giorno, righe: [p] });
+  });
+
+  const giornoAperto = giorni[indice];
+  const primo = indice === 0;
+  const ultimo = indice === giorni.length - 1;
 
   return (
     <section className="sfondo-card rounded-4 p-3">
       <h2 className="fs-6 fw-semibold mb-3">Previsioni ogni 3 ore</h2>
+      <p className="text-capitalize fw-semibold testo-accento mb-3">
+        {giornoAperto.giorno}
+      </p>
 
       {/* tabella delle previsioni */}
       <Table
@@ -43,62 +56,52 @@ function TabellaPrevisioni({ previsioni }) {
           </tr>
         </thead>
         <tbody>
-          {righe.map((p, indice) => {
-            const giorno = giornoEsteso(p.dt, fuso);
-            const nuovoGiorno =
-              indice === 0 ||
-              giorno !== giornoEsteso(righe[indice - 1].dt, fuso);
+          {giornoAperto.righe.map((p) => {
             const categoria = categoriaMeteo(p.weather[0].id);
 
             return (
-              <Fragment key={p.dt}>
-                {nuovoGiorno && (
-                  <tr>
-                    <th
-                      colSpan={5}
-                      scope="rowgroup"
-                      className="text-capitalize testo-accento pt-3"
-                    >
-                      {giorno}
-                    </th>
-                  </tr>
-                )}
-                <tr>
-                  <td>{oraLocale(p.dt, fuso)}</td>
-                  <td>
-                    <span className="d-flex align-items-center gap-2">
-                      <IconaMeteo
-                        categoria={categoria}
-                        notte={p.sys.pod === "n"}
-                        className="fs-4 lh-1"
-                      />
-                      {etichetteMeteo[categoria]}
-                    </span>
-                  </td>
-                  <td>{Math.round(p.main.temp)} °C</td>
-                  <td>{Math.round(p.pop * 100)} %</td>
-                  <td>{Math.round(p.wind.speed * 3.6)} km/h</td>
-                </tr>
-              </Fragment>
+              <tr key={p.dt}>
+                <td>{oraLocale(p.dt, fuso)}</td>
+                <td>
+                  <span className="d-flex align-items-center gap-2">
+                    <IconaMeteo
+                      categoria={categoria}
+                      notte={p.sys.pod === "n"}
+                      className="fs-4 lh-1"
+                    />
+                    {etichetteMeteo[categoria]}
+                  </span>
+                </td>
+                <td>{Math.round(p.main.temp)} °C</td>
+                <td>{Math.round(p.pop * 100)} %</td>
+                <td>{Math.round(p.wind.speed * 3.6)} km/h</td>
+              </tr>
             );
           })}
         </tbody>
       </Table>
 
-      {/* freccia per aprire e chiudere i prossimi giorni */}
-      <Button
-        variant="link"
-        className="d-flex align-items-center gap-1 mx-auto mt-2 text-decoration-none testo-accento"
-        onClick={() => setAperta(!aperta)}
-        aria-expanded={aperta}
-      >
-        {aperta ? "Mostra solo le prossime 24 ore" : "Mostra i prossimi giorni"}
-        {aperta ? (
-          <FaChevronUp aria-hidden="true" />
-        ) : (
-          <FaChevronDown aria-hidden="true" />
-        )}
-      </Button>
+      {/* bottoni per cambiare giorno */}
+      <div className="d-flex justify-content-between mt-2">
+        <Button
+          variant="link"
+          className="d-flex align-items-center gap-1 text-decoration-none testo-accento"
+          onClick={() => setIndice(indice - 1)}
+          disabled={primo}
+        >
+          <FaChevronLeft aria-hidden="true" />
+          Giorno precedente
+        </Button>
+        <Button
+          variant="link"
+          className="d-flex align-items-center gap-1 text-decoration-none testo-accento"
+          onClick={() => setIndice(indice + 1)}
+          disabled={ultimo}
+        >
+          Giorno successivo
+          <FaChevronRight aria-hidden="true" />
+        </Button>
+      </div>
     </section>
   );
 }

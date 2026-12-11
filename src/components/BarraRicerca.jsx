@@ -1,13 +1,12 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
-import { Form, InputGroup, Button, Alert } from "react-bootstrap";
+import { Form, InputGroup, Button } from "react-bootstrap";
 import { FaSearch } from "react-icons/fa";
 import { cercaLuogo } from "../api/openweather";
 import { messaggioNonTrovata } from "../utils/meteo";
 
 function BarraRicerca() {
   const [testo, setTesto] = useState("");
-  const [errore, setErrore] = useState("");
   const [inCerca, setInCerca] = useState(false);
   const navigate = useNavigate();
 
@@ -18,7 +17,6 @@ function BarraRicerca() {
     if (nome === "") return;
 
     setInCerca(true);
-    setErrore("");
 
     try {
       const luogo = await cercaLuogo(nome);
@@ -26,11 +24,11 @@ function BarraRicerca() {
         navigate(`/meteo/${encodeURIComponent(luogo.nome)}`);
         setTesto("");
       } else {
-        setErrore(messaggioNonTrovata(nome));
+        alert(messaggioNonTrovata(nome));
       }
     } catch (err) {
       console.error(err);
-      setErrore("Errore di connessione, riprova tra poco.");
+      alert("Errore di connessione, riprova tra poco.");
     } finally {
       setInCerca(false);
     }
@@ -59,19 +57,8 @@ function BarraRicerca() {
           />
         </InputGroup>
       </Form>
-
-      {errore && (
-        <Alert
-          variant="warning"
-          dismissible
-          onClose={() => setErrore("")}
-          className="mt-2 mb-0"
-        >
-          {errore}
-        </Alert>
-      )}
     </div>
   );
 }
 
-export default BarraRicerca;
+export default BarraRicerca
