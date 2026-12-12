@@ -1,6 +1,6 @@
 function Footer() {
   return (
-    <footer className="pt-2 pb-5 text-center small sfondo-scuro">
+ <footer className="pt-3 text-center small sfondo-scuro spazio-badge">
       © {new Date().getFullYear()} Metecode
     </footer>
   );
