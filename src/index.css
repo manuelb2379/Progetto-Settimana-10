@@ -153,6 +153,13 @@ body {
   --bs-table-border-color: rgba(0, 0, 0, 0.1);
 }
 
+/* da 768px */
+@media (min-width: 768px) {
+  .spazio-badge {
+    padding-bottom: 1rem;
+  }
+}
+
 /* icona del meteo nella sidebar */
 .icona-sidebar {
   font-size: 5rem;
