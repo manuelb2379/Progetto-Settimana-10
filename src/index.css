@@ -60,6 +60,10 @@ body {
   color: #ffffff;
 }
 
+.app.scuro main {
+  filter: brightness(0.85);
+}
+
 /* classi nostre che seguono il tema */
 .sfondo-card {
   background-color: var(--card);
@@ -144,9 +148,18 @@ body {
   --bs-table-border-color: rgba(0, 0, 0, 0.1);
 }
 
-/* da 768px */
-@media (min-width: 768px) {
+/* icona del meteo nella sidebar */
+.icona-sidebar {
+  font-size: 5rem;
+}
+
+/* da 992px */
+@media (min-width: 992px) {
   .ricerca {
     width: 320px;
+  }
+
+  .icona-sidebar {
+    font-size: 7rem;
   }
 }

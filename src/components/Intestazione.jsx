@@ -22,12 +22,22 @@ function Intestazione({
   });
 
   return (
-    <header className="d-flex flex-column flex-md-row flex-md-wrap align-items-md-center gap-3 gap-md-4 p-3 p-md-4 mb-4 sfondo-scuro sticky-top">
+    <header className="d-flex flex-wrap align-items-center gap-3 gap-md-4 p-3 p-md-4 mb-4 sfondo-scuro sticky-top">
       {/* data di oggi */}
       <div>
         <p className="fs-4 fw-bold mb-0">{meseAnno}</p>
         <p className="small testo-tenue mb-0">{giorno}</p>
       </div>
+
+      {/* bottone chiaro scuro, accanto alla data e in fondo da desktop */}
+      <button
+        type="button"
+        className="d-flex p-2 border-0 rounded-circle sfondo-card fs-5 ms-auto order-lg-last"
+        onClick={onCambiaScuro}
+        aria-label={scuro ? "Passa al tema chiaro" : "Passa al tema scuro"}
+      >
+        {scuro ? <FaSun /> : <FaMoon />}
+      </button>
 
       <BarraRicerca />
       <Preferiti
@@ -35,14 +45,6 @@ function Intestazione({
         residenza={residenza}
         onRimuovi={onRimuovi}
       />
-      <button
-        type="button"
-        className="d-flex p-2 border-0 rounded-circle sfondo-card fs-5 align-self-start align-self-md-center ms-md-auto"
-        onClick={onCambiaScuro}
-        aria-label={scuro ? "Passa al tema chiaro" : "Passa al tema scuro"}
-      >
-        {scuro ? <FaSun /> : <FaMoon />}
-      </button>
     </header>
   );
 }

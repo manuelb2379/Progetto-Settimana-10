@@ -31,7 +31,7 @@ Legenda: ✅ fatto · ❌ non fatto
 - ✅ Un solo file CSS, il resto con le classi utility di Bootstrap
 - ✅ Fetch con `async/await` e `try/catch` dentro `useEffect`
 - ✅ Footer con il simbolo ©, il nome Metecode e l'anno che si aggiorna da solo
-- ❌ Layout responsive su tre breakpoint: 576px, 768px e desktop
+- ✅ Layout responsive su tre breakpoint: 576px, 768px e desktop (992px)
 
 ### Aggiunte personali (non richieste dalla traccia)
 
@@ -58,15 +58,30 @@ Legenda: ✅ fatto · ❌ non fatto
 - ✅ Previsione con il suo orario ("alle 18:00") e una freccia su, giù o "=" per l'andamento
 - ✅ Tabella delle previsioni ogni 3 ore, un giorno alla volta: si parte da oggi e si scorre con i bottoni "Giorno precedente" e "Giorno successivo"
 - ✅ Bottoni disattivati sul primo e sull'ultimo giorno disponibile
-- ✅ Sidebar con città, temperatura, alba e tramonto nel fuso orario del luogo
+
+**Sidebar**
+- ✅ Città, paese, ora del luogo e cuore dei preferiti
+- ✅ Temperatura, tipo di tempo e icona del meteo: in riga su telefono e tablet, in colonna e centrati da desktop
+- ✅ Avviso rosso di attenzione con pioggia forte e neve
+- ✅ Alba e tramonto nel fuso orario del luogo, con il tempo che manca o che è passato ("tra 2 ore")
+- ✅ Temperatura percepita confrontata con quella reale ("2° in meno")
 
 **Grafica e temi**
 - ✅ Pagina bianca, con card, tabella, badge e sidebar che cambiano colore col meteo: azzurro chiaro col sereno, sempre più scuro col brutto tempo, quasi bianco con la neve
 - ✅ 6 categorie: Sereno, Nubi sparse, Nuvoloso, Pioggia, Pioggia forte, Neve
-- ✅ Simbolo rosso di attenzione con pioggia forte e neve
-- ✅ Intestazione e footer blu scuro, intestazione fissa in alto durante lo scorrimento
+- ✅ Intestazione e footer blu scuro, intestazione fissa in alto a ogni larghezza
 - ✅ Tema chiaro e scuro con un bottone nell'intestazione (luna e sole), la scelta resta salvata
+- ✅ Nel tema scuro la pagina diventa blu notte e il contenuto un po' più scuro, header e footer restano uguali
 - ✅ Pagina 404 con le icone di una nuvola e di un sole ai lati del numero
+
+## Layout responsive
+
+| Parte | Telefono (fino a 575px) | Da 576px e tablet (fino a 991px) | Desktop (da 992px) |
+|---|---|---|---|
+| Intestazione | data e bottone del tema in alto, ricerca e preferiti sotto | come il telefono | tutto su una riga, bottone del tema a destra |
+| Sidebar | in alto, larga quanto la pagina | in alto, larga quanto la pagina | a destra, un terzo della pagina |
+| Card dei valori | una per riga | due per riga | due per riga |
+| Tabella | in fondo, scorre di lato se non ci sta | in fondo | sotto le card |
 
 ## Struttura del progetto
 
@@ -82,7 +97,7 @@ Legenda: ✅ fatto · ❌ non fatto
     │   ├── ModaleLimite.jsx      → scelta del preferito da sostituire
     │   ├── ModaleResidenza.jsx   → richiesta del comune alla prima apertura
     │   ├── Preferiti.jsx         → elenco dei preferiti con la X
-    │   ├── Sidebar.jsx           → città, temperatura, alba, tramonto e cuore
+    │   ├── Sidebar.jsx           → città, temperatura, alba, tramonto, percepita e cuore
     │   └── TabellaPrevisioni.jsx → previsioni ogni 3 ore, un giorno alla volta
     ├── pages/
     │   ├── Home.jsx              → redirect alla residenza
@@ -120,7 +135,7 @@ Legenda: ✅ fatto · ❌ non fatto
 ## Librerie esterne
 
 - [React Router](https://reactrouter.com/) per le rotte e il parametro della città nell'URL
-- [React Bootstrap](https://react-bootstrap.github.io/) per griglia, card, tabella, modali, form e alert
+- [React Bootstrap](https://react-bootstrap.github.io/) per griglia, card, tabella, modali e form
 - [Bootstrap 5.3](https://getbootstrap.com/) per le classi utility
 - [React Icons](https://react-icons.github.io/react-icons/) con il set `wi` per il meteo e `fa` per lente, cuore, X, casetta, frecce, luna e sole
 
@@ -131,7 +146,7 @@ Legenda: ✅ fatto · ❌ non fatto
 | Richiesta | Restituisce |
 |---|---|
 | `/geo/1.0/direct?q={città}` | nome, coordinate e paese della città cercata |
-| `/data/2.5/weather?lat={lat}&lon={lon}` | meteo attuale, alba e tramonto |
+| `/data/2.5/weather?lat={lat}&lon={lon}` | meteo attuale, temperatura percepita, alba e tramonto |
 | `/data/2.5/forecast?lat={lat}&lon={lon}` | previsioni ogni 3 ore per 5 giorni (40 valori) |
 
 ## Come avviarlo
@@ -160,11 +175,6 @@ npm run dev
 ```
 
    Se il `.env` viene modificato con il server acceso, bisogna fermarlo e riavviarlo.
-
-## Da fare
-
-- ❌ Layout responsive su tre breakpoint
-- ❌ Test completi di tutte le funzionalità
 
 ## Realizzato da
 

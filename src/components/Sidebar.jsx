@@ -1,6 +1,11 @@
 import { useState, useEffect } from "react";
 import { Row, Col } from "react-bootstrap";
-import { WiSunrise, WiSunset, WiStormWarning } from "react-icons/wi";
+import {
+  WiSunrise,
+  WiSunset,
+  WiStormWarning,
+  WiThermometer,
+} from "react-icons/wi";
 import { FaHeart, FaRegHeart } from "react-icons/fa";
 import IconaMeteo from "./IconaMeteo";
 import {
@@ -25,6 +30,14 @@ function Sidebar({ luogo, attuale, preferito, onCambiaPreferito }) {
   const categoria = categoriaMeteo(attuale.weather[0].id);
   const notte = attuale.weather[0].icon.endsWith("n");
   const { sunrise, sunset } = attuale.sys;
+  const reale = Math.round(attuale.main.temp);
+  const percepita = Math.round(attuale.main.feels_like);
+  const differenza = percepita - reale;
+
+  /* confronto tra percepita e reale, tipo "2° in meno" */
+  let confronto = "come quella reale";
+  if (differenza > 0) confronto = `${differenza}° in più`;
+  if (differenza < 0) confronto = `${-differenza}° in meno`;
 
   return (
     <aside className="sfondo-sidebar d-flex flex-column gap-3 h-100 p-4 rounded-4">
@@ -53,17 +66,15 @@ function Sidebar({ luogo, attuale, preferito, onCambiaPreferito }) {
       </div>
 
       {/* meteo di adesso */}
-      <div className="d-flex justify-content-between align-items-center">
+      <div className="d-flex flex-lg-column justify-content-between justify-content-lg-center align-items-center text-lg-center">
         <div>
-          <p className="display-5 fw-bold mb-0">
-            {Math.round(attuale.main.temp)} °C
-          </p>
+          <p className="display-5 fw-bold mb-0">{reale} °C</p>
           <p className="mb-0 fs-5">{etichetteMeteo[categoria]}</p>
         </div>
         <IconaMeteo
           categoria={categoria}
           notte={notte}
-          className="display-1 lh-1 opacity-75"
+          className="icona-sidebar lh-1 opacity-75 mt-lg-2"
         />
       </div>
 
@@ -107,6 +118,17 @@ function Sidebar({ luogo, attuale, preferito, onCambiaPreferito }) {
           </div>
         </Col>
       </Row>
+
+      {/* temperatura percepita */}
+      <h2 className="fs-4 mt-2 mb-0">Temperatura percepita</h2>
+      <div className="d-flex align-items-center gap-3 py-2 px-3 rounded-4 bg-white bg-opacity-25">
+        <WiThermometer size="2.5em" aria-hidden="true" />
+        <div>
+          <p className="mb-0">Percepita</p>
+          <p className="mb-0 fs-4 fw-bold">{percepita} °C</p>
+        </div>
+        <span className="ms-auto small">{confronto}</span>
+      </div>
     </aside>
   );
 }

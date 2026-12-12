@@ -47,7 +47,7 @@ function ModaleResidenza({ show, onConferma }) {
             <Form.Label>In quale comune vivi?</Form.Label>
             <Form.Control
               type="text"
-              placeholder="es. Montespertoli"
+              placeholder="es. Firenze"
               value={testo}
               onChange={(e) => {
                 setTesto(e.target.value)
