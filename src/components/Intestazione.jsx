@@ -22,7 +22,7 @@ function Intestazione({
   });
 
   return (
-    <header className="d-flex flex-wrap align-items-center gap-3 gap-md-4 p-3 p-md-4 mb-4 sfondo-scuro sticky-top">
+     <header className="d-flex flex-wrap align-items-center gap-3 gap-md-4 p-3 p-md-4 mb-4 sfondo-scuro sticky-md-top">
       {/* data di oggi */}
       <div>
         <p className="fs-4 fw-bold mb-0">{meseAnno}</p>
