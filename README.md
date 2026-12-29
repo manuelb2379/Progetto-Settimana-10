@@ -4,6 +4,8 @@ Sito meteo: cerchi un comune o una città e vedi il tempo di adesso e le previsi
 
 **[▶ Prova la demo](https://progetto-settimana-10.netlify.app)**
 
+![Meteo di Firenze in Metecode, con i valori attuali, le previsioni e la barra laterale](Screenshot%20Metecode.png)
+
 ![React](https://img.shields.io/badge/React-61DAFB?logo=react&logoColor=white&labelColor=555)
 ![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white&labelColor=555)
 ![React Router](https://img.shields.io/badge/React%20Router-8-CA4245?logo=reactrouter&logoColor=white&labelColor=555)
@@ -205,4 +207,4 @@ del corso va bene, ma chi apre gli strumenti per sviluppatori la può leggere.
 
 Manuel Burgalassi · [LinkedIn](https://www.linkedin.com/in/manuel-burgalassi/)
 
-Progetto individuale realizzato durante il corso Full-Stack Developer di EPICODE.
+Progetto individuale realizzato durante il corso Full-Stack AI Developer di EPICODE.
